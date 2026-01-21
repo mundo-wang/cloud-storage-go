@@ -1,0 +1,4 @@
+.idea/
+/front_back/node_modules/
+.artifacts/
+.env

@@ -1,0 +1,234 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: upload-performance.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 100 max VUs, 1m20s max duration (incl. graceful stop):
+              * default: Up to 100 looping VUs for 50s over 3 stages (gracefulRampDown: 30s, gracefulStop: 30s)
+
+time="2025-11-20T18:02:47+08:00" level=info msg="Setting up test..." source=console
+time="2025-11-20T18:02:47+08:00" level=info msg="Base URL: http://192.168.0.105:80" source=console
+time="2025-11-20T18:02:47+08:00" level=info msg="Username: tjc" source=console
+time="2025-11-20T18:02:47+08:00" level=info msg="File size: 1024 bytes (1 KB)" source=console
+time="2025-11-20T18:02:47+08:00" level=info msg="Total size: 10 MB" source=console
+time="2025-11-20T18:02:47+08:00" level=info msg="Total files: 10240" source=console
+time="2025-11-20T18:02:47+08:00" level=info msg="Parent ID: 0" source=console
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+time="2025-11-20T18:02:49+08:00" level=info msg="Login successful: {\"hasToken\":true,\"hasCsrfToken\":true,\"cookieToken\":\"present\",\"cookieCsrf\":\"present\",\"hostname\":\"192.168.0.105\"}" source=console
+time="2025-11-20T18:02:49+08:00" level=info msg="Login successful, token obtained" source=console
+
+running (0m03.0s), 010/100 VUs, 11 complete and 0 interrupted iterations
+default   [   2% ] 010/100 VUs  01.0s/50.0s
+
+running (0m04.0s), 020/100 VUs, 14 complete and 0 interrupted iterations
+default   [   4% ] 020/100 VUs  02.0s/50.0s
+
+running (0m05.0s), 030/100 VUs, 24 complete and 0 interrupted iterations
+default   [   6% ] 030/100 VUs  03.0s/50.0s
+
+running (0m06.0s), 040/100 VUs, 28 complete and 0 interrupted iterations
+default   [   8% ] 040/100 VUs  04.0s/50.0s
+
+running (0m07.0s), 050/100 VUs, 36 complete and 0 interrupted iterations
+default   [  10% ] 050/100 VUs  05.0s/50.0s
+
+running (0m08.0s), 060/100 VUs, 40 complete and 0 interrupted iterations
+default   [  12% ] 060/100 VUs  06.0s/50.0s
+
+running (0m09.0s), 070/100 VUs, 48 complete and 0 interrupted iterations
+default   [  14% ] 070/100 VUs  07.0s/50.0s
+
+running (0m10.0s), 080/100 VUs, 52 complete and 0 interrupted iterations
+default   [  16% ] 080/100 VUs  08.0s/50.0s
+
+running (0m11.0s), 089/100 VUs, 68 complete and 0 interrupted iterations
+default   [  18% ] 089/100 VUs  09.0s/50.0s
+
+running (0m12.0s), 099/100 VUs, 73 complete and 0 interrupted iterations
+default   [  20% ] 099/100 VUs  10.0s/50.0s
+
+running (0m13.0s), 100/100 VUs, 75 complete and 0 interrupted iterations
+default   [  22% ] 100/100 VUs  11.0s/50.0s
+
+running (0m14.0s), 100/100 VUs, 81 complete and 0 interrupted iterations
+default   [  24% ] 100/100 VUs  12.0s/50.0s
+
+running (0m15.0s), 100/100 VUs, 89 complete and 0 interrupted iterations
+default   [  26% ] 100/100 VUs  13.0s/50.0s
+
+running (0m16.0s), 100/100 VUs, 93 complete and 0 interrupted iterations
+default   [  28% ] 100/100 VUs  14.0s/50.0s
+
+running (0m17.0s), 100/100 VUs, 112 complete and 0 interrupted iterations
+default   [  30% ] 100/100 VUs  15.0s/50.0s
+
+running (0m18.0s), 100/100 VUs, 120 complete and 0 interrupted iterations
+default   [  32% ] 100/100 VUs  16.0s/50.0s
+
+running (0m19.0s), 100/100 VUs, 122 complete and 0 interrupted iterations
+default   [  34% ] 100/100 VUs  17.0s/50.0s
+
+running (0m20.0s), 100/100 VUs, 129 complete and 0 interrupted iterations
+default   [  36% ] 100/100 VUs  18.0s/50.0s
+
+running (0m21.0s), 100/100 VUs, 136 complete and 0 interrupted iterations
+default   [  38% ] 100/100 VUs  19.0s/50.0s
+
+running (0m22.0s), 100/100 VUs, 154 complete and 0 interrupted iterations
+default   [  40% ] 100/100 VUs  20.0s/50.0s
+
+running (0m23.0s), 100/100 VUs, 163 complete and 0 interrupted iterations
+default   [  42% ] 100/100 VUs  21.0s/50.0s
+
+running (0m24.0s), 100/100 VUs, 177 complete and 0 interrupted iterations
+default   [  44% ] 100/100 VUs  22.0s/50.0s
+
+running (0m25.0s), 100/100 VUs, 184 complete and 0 interrupted iterations
+default   [  46% ] 100/100 VUs  23.0s/50.0s
+
+running (0m26.0s), 100/100 VUs, 189 complete and 0 interrupted iterations
+default   [  48% ] 100/100 VUs  24.0s/50.0s
+
+running (0m27.0s), 100/100 VUs, 201 complete and 0 interrupted iterations
+default   [  50% ] 100/100 VUs  25.0s/50.0s
+
+running (0m28.0s), 100/100 VUs, 211 complete and 0 interrupted iterations
+default   [  52% ] 100/100 VUs  26.0s/50.0s
+
+running (0m29.0s), 100/100 VUs, 223 complete and 0 interrupted iterations
+default   [  54% ] 100/100 VUs  27.0s/50.0s
+
+running (0m30.0s), 100/100 VUs, 232 complete and 0 interrupted iterations
+default   [  56% ] 100/100 VUs  28.0s/50.0s
+
+running (0m31.0s), 100/100 VUs, 246 complete and 0 interrupted iterations
+default   [  58% ] 100/100 VUs  29.0s/50.0s
+
+running (0m32.0s), 100/100 VUs, 252 complete and 0 interrupted iterations
+default   [  60% ] 100/100 VUs  30.0s/50.0s
+
+running (0m33.0s), 100/100 VUs, 259 complete and 0 interrupted iterations
+default   [  62% ] 100/100 VUs  31.0s/50.0s
+
+running (0m34.0s), 100/100 VUs, 262 complete and 0 interrupted iterations
+default   [  64% ] 100/100 VUs  32.0s/50.0s
+
+running (0m35.0s), 100/100 VUs, 270 complete and 0 interrupted iterations
+default   [  66% ] 100/100 VUs  33.0s/50.0s
+
+running (0m36.0s), 100/100 VUs, 278 complete and 0 interrupted iterations
+default   [  68% ] 100/100 VUs  34.0s/50.0s
+
+running (0m37.0s), 100/100 VUs, 298 complete and 0 interrupted iterations
+default   [  70% ] 100/100 VUs  35.0s/50.0s
+
+running (0m38.0s), 100/100 VUs, 306 complete and 0 interrupted iterations
+default   [  72% ] 100/100 VUs  36.0s/50.0s
+
+running (0m39.0s), 100/100 VUs, 319 complete and 0 interrupted iterations
+default   [  74% ] 100/100 VUs  37.0s/50.0s
+
+running (0m40.0s), 100/100 VUs, 328 complete and 0 interrupted iterations
+default   [  76% ] 100/100 VUs  38.0s/50.0s
+
+running (0m41.0s), 100/100 VUs, 330 complete and 0 interrupted iterations
+default   [  78% ] 100/100 VUs  39.0s/50.0s
+
+running (0m42.0s), 100/100 VUs, 330 complete and 0 interrupted iterations
+default   [  80% ] 100/100 VUs  40.0s/50.0s
+
+running (0m43.0s), 100/100 VUs, 335 complete and 0 interrupted iterations
+default   [  82% ] 100/100 VUs  41.0s/50.0s
+
+running (0m44.0s), 098/100 VUs, 362 complete and 0 interrupted iterations
+default   [  84% ] 098/100 VUs  42.0s/50.0s
+
+running (0m45.0s), 094/100 VUs, 370 complete and 0 interrupted iterations
+default   [  86% ] 094/100 VUs  43.0s/50.0s
+
+running (0m46.0s), 088/100 VUs, 385 complete and 0 interrupted iterations
+default   [  88% ] 088/100 VUs  44.0s/50.0s
+
+running (0m47.0s), 085/100 VUs, 392 complete and 0 interrupted iterations
+default   [  90% ] 085/100 VUs  45.0s/50.0s
+
+running (0m48.0s), 078/100 VUs, 402 complete and 0 interrupted iterations
+default   [  92% ] 078/100 VUs  46.0s/50.0s
+
+running (0m49.0s), 073/100 VUs, 407 complete and 0 interrupted iterations
+default   [  94% ] 073/100 VUs  47.0s/50.0s
+
+running (0m50.0s), 063/100 VUs, 421 complete and 0 interrupted iterations
+default   [  96% ] 063/100 VUs  48.0s/50.0s
+
+running (0m51.0s), 051/100 VUs, 437 complete and 0 interrupted iterations
+default   [  98% ] 051/100 VUs  49.0s/50.0s
+
+running (0m52.0s), 039/100 VUs, 450 complete and 0 interrupted iterations
+default   [ 100% ] 039/100 VUs  50.0s/50.0s
+
+running (0m53.0s), 022/100 VUs, 467 complete and 0 interrupted iterations
+default ↓ [ 100% ] 039/100 VUs  50s
+time="2025-11-20T18:03:40+08:00" level=info msg="Test completed" source=console
+time="2025-11-20T18:03:40+08:00" level=info msg="Token was used for testing" source=console
+
+
+  █ THRESHOLDS 
+
+    http_req_duration
+    ✗ 'p(95)<2000' p(95)=6.69s
+
+    upload_success
+    ✓ 'rate>0.95' rate=100.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 1958    36.581761/s
+    checks_succeeded...: 100.00% 1958 out of 1958
+    checks_failed......: 0.00%   0 out of 1958
+
+    ✓ login status is 200
+    ✓ login response has access_token
+    ✓ init upload status is 200
+    ✓ init upload returns upload_id
+    ✓ upload chunk status is 200
+    ✓ complete upload status is 200
+
+    CUSTOM
+    upload_duration................: avg=8767.519427 min=33       med=8714  max=20206 p(90)=14010.2 p(95)=15224.8
+    upload_success.................: 100.00% 489 out of 489
+
+    HTTP
+    http_req_duration..............: avg=2.92s       min=6.44ms   med=3.03s max=13.1s p(90)=5.48s   p(95)=6.69s  
+      { expected_response:true }...: avg=2.92s       min=6.44ms   med=3.03s max=13.1s p(90)=5.48s   p(95)=6.69s  
+    http_req_failed................: 0.00%   0 out of 1468
+    http_reqs......................: 1468    27.426979/s
+
+    EXECUTION
+    iteration_duration.............: avg=8.86s       min=134.03ms med=8.81s max=20.3s p(90)=14.11s  p(95)=15.32s 
+    iterations.....................: 489     9.136099/s
+    vus............................: 22      min=0          max=100
+    vus_max........................: 100     min=100        max=100
+
+    NETWORK
+    data_received..................: 387 kB  7.2 kB/s
+    data_sent......................: 2.0 MB  38 kB/s
+
+
+
+
+running (0m53.5s), 000/100 VUs, 489 complete and 0 interrupted iterations
+default ✓ [ 100% ] 000/100 VUs  50s
+time="2025-11-20T18:03:41+08:00" level=error msg="thresholds on metrics 'http_req_duration' have been crossed"

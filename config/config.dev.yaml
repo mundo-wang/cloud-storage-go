@@ -1,0 +1,40 @@
+# 开发环境配置
+server:
+  host: "0.0.0.0"
+  port: 8080
+  mode: "debug"
+
+database:
+  host: "127.0.0.1"
+  port: 5432
+  user: "myuser"
+  password: "mysecretpassword"
+  dbname: "netdisk"
+  sslmode: "disable"
+  timezone: "Asia/Shanghai"
+
+log:
+  level: "debug"
+  to_file: false
+  development: true
+  access_log_path: "logs/access.log"
+  biz_log_path: "logs/biz.log"
+  audit_log_path: "logs/audit.log"
+  system_log_path: "logs/system.log"
+  debug_log_path: "logs/debug.log"
+  auth_log_path: "logs/auth.log"
+
+storage:
+  type: "local"
+  local_path: "/home/tjc/netdisk"
+  minio_endpoint: ""
+  minio_access_key: ""
+  minio_secret_key: ""
+  minio_bucket: ""
+  minio_ssl: false
+
+jwt:
+  secret: "dev-secret-key"
+  expiration: 1  # access token 过期时间（小时）
+  refresh_expiration: 168  # refresh token 过期时间（小时，默认7天）
+

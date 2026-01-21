@@ -1,0 +1,7 @@
+apiVersion: v2
+name: lightweight-postgres
+description: A minimal Helm chart to deploy PostgreSQL using the official postgres image
+type: application
+version: 0.1.0
+appVersion: "16.4"
+

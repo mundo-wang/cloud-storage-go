@@ -1,0 +1,43 @@
+#apiVersion: apps/v1
+#kind: Deployment
+#metadata:
+#  name: redis
+#  labels:
+#    app: redis
+#    app.kubernetes.io/name: redis
+#spec:
+#  replicas: 1
+#  selector:
+#    matchLabels:
+#      app.kubernetes.io/name: redis
+#  template:
+#    metadata:
+#      labels:
+#        app: redis
+#        app.kubernetes.io/name: redis
+#    spec:
+#      containers:
+#        - name: reids
+#          image: redis:7.2
+#          args: [ "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru" ]
+#          ports:
+#            - containerPort: 6379
+#          volumeMounts:
+#            - name: redis-data
+#              mountPath: /data
+#      volumes:
+#        - name: redis-data
+#          emptyDir: { }
+#
+#---
+#apiVersion: v1
+#kind: Service
+#metadata:
+#  name: redis
+#spec:
+#  type: ClusterIP
+#  selector:
+#    app: redis
+#  ports:
+#    - port: 6379
+#      targetPort: 6379

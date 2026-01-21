@@ -1,0 +1,7 @@
+apiVersion: v2
+name: netdisk
+description: Helm chart for deploying the netdisk service stack (application + database init job)
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+

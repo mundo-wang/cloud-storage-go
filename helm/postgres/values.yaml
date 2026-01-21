@@ -1,0 +1,49 @@
+image:
+  repository: postgres
+  tag: 16-alpine
+  pullPolicy: IfNotPresent
+
+fullnameOverride: "netdisk-postgresql"
+nameOverride: ""
+
+service:
+  type: ClusterIP
+  port: 5432
+  annotations: {}
+
+auth:
+  username: myuser
+  password: mysecretpassword
+  database: netdisk
+  secretName: ""
+  secretAnnotations: {}
+
+persistence:
+  enabled: true
+  storageClass: ""
+  accessModes:
+    - ReadWriteOnce
+  size: 10Gi
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    cpu: 500m
+    memory: 1Gi
+
+nodeSelector: {}
+tolerations: []
+affinity:
+  nodeAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+      nodeSelectorTerms:
+      - matchExpressions:
+        - key: kubernetes.io/hostname
+          operator: In
+          values:
+          - follower1
+podAnnotations: {}
+podLabels: {}
+

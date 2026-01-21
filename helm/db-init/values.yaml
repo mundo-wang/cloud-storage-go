@@ -1,0 +1,27 @@
+image:
+  repository: 192.168.0.104:5000/library/netdisk-db-init
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+fullnameOverride: ""
+nameOverride: ""
+
+postgresql:
+  host: netdisk-postgresql
+  port: 5432
+  secretName: netdisk-postgresql-credentials
+  secretKeys:
+    username: username
+    password: password
+    database: database
+
+job:
+  enabled: true
+  restartPolicy: OnFailure
+  backoffLimit: 1
+  ttlSecondsAfterFinished:
+  labels: {}
+  annotations: {}
+  env: {}
+
+

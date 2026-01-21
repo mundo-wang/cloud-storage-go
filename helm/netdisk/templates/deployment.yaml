@@ -1,0 +1,113 @@
+{{- $fullName := include "netdisk.fullname" . }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $fullName }}
+  labels:
+    {{- include "netdisk.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      {{- include "netdisk.labels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "netdisk.labels" . | nindent 8 }}
+        {{- with .Values.podLabels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      {{- with .Values.podAnnotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+    spec:
+      containers:
+        - name: netdisk
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: 80
+              name: http
+          {{- $db := .Values.postgresql }}
+          {{- $dbSecret := $db.secretName }}
+          {{- $secretKeys := default (dict) $db.secretKeys }}
+          env:
+            {{- range $key, $value := .Values.env }}
+            - name: {{ $key }}
+              value: {{ $value | quote }}
+            {{- end }}
+            {{- with $db.host }}
+            - name: DB_HOST
+              value: {{ . | quote }}
+            {{- end }}
+            {{- with $db.port }}
+            - name: DB_PORT
+              value: {{ printf "%v" . | quote }}
+            {{- end }}
+            {{- if $dbSecret }}
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $dbSecret }}
+                  key: {{ default "username" $secretKeys.username | quote }}
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $dbSecret }}
+                  key: {{ default "password" $secretKeys.password | quote }}
+            {{- $dbNameKey := default "database" $secretKeys.database }}
+            - name: DB_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $dbSecret }}
+                  key: {{ $dbNameKey | quote }}
+            {{- else }}
+            {{- with $db.username }}
+            - name: DB_USER
+              value: {{ . | quote }}
+            {{- end }}
+            {{- with $db.password }}
+            - name: DB_PASSWORD
+              value: {{ . | quote }}
+            {{- end }}
+            {{- with $db.database }}
+            - name: DB_NAME
+              value: {{ . | quote }}
+            {{- end }}
+            {{- end }}
+          volumeMounts:
+            - name: config
+              mountPath: /app/config
+              readOnly: true
+            {{- if .Values.persistence.enabled }}
+            - name: storage
+              mountPath: {{ .Values.config.storage.local_path }}
+            {{- end }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+      volumes:
+        - name: config
+          configMap:
+            name: {{ include "netdisk.fullname" . }}-env
+            items:
+              - key: config.{{ .Values.env.APP_ENV }}.yaml
+                path: config.{{ .Values.env.APP_ENV }}.yaml
+        {{- if .Values.persistence.enabled }}
+        - name: storage
+          persistentVolumeClaim:
+            claimName: {{ include "netdisk.fullname" . }}-storage
+        {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+

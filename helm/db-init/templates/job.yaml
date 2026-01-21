@@ -1,0 +1,68 @@
+{{- if .Values.job.enabled }}
+{{- $pg := .Values.postgresql }}
+{{- $secretName := required "postgresql.secretName is required" $pg.secretName }}
+{{- $secretKeys := default (dict) $pg.secretKeys }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "db-init.fullname" . }}
+  labels:
+    {{- include "db-init.labels" . | nindent 4 }}
+    {{- with .Values.job.labels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+  {{- with .Values.job.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  backoffLimit: {{ .Values.job.backoffLimit }}
+  {{- with .Values.job.ttlSecondsAfterFinished }}
+  ttlSecondsAfterFinished: {{ . }}
+  {{- end }}
+  template:
+    metadata:
+      labels:
+        {{- include "db-init.labels" . | nindent 8 }}
+        {{- with .Values.job.labels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      {{- with .Values.job.annotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+    spec:
+      restartPolicy: {{ default "OnFailure" .Values.job.restartPolicy }}
+      containers:
+        - name: db-init
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          env:
+            - name: PGHOST
+              value: {{ required "postgresql.host is required" $pg.host | quote }}
+            - name: PGPORT
+              value: {{ printf "%v" (default 5432 $pg.port) | quote }}
+            - name: PGUSER
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $secretName }}
+                  key: {{ default "username" $secretKeys.username | quote }}
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $secretName }}
+                  key: {{ default "password" $secretKeys.password | quote }}
+            {{- $dbNameKey := default "database" $secretKeys.database }}
+            - name: PGDATABASE
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $secretName }}
+                  key: {{ $dbNameKey | quote }}
+            - name: PGSSLMODE
+              value: disable
+            {{- range $key, $value := .Values.job.env }}
+            - name: {{ $key }}
+              value: {{ $value | quote }}
+            {{- end }}
+{{- end }}
+

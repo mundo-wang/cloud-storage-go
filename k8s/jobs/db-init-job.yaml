@@ -1,0 +1,43 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: netdisk-db-init
+  labels:
+    app: netdisk
+    job: db-init
+spec:
+  backoffLimit: 1
+  template:
+    metadata:
+      labels:
+        app: netdisk
+        job: db-init
+    spec:
+      activeDeadlineSeconds: 600
+      restartPolicy: OnFailure
+      containers:
+        - name: db-init
+          image: 192.168.0.104:5000/library/netdisk-db-init:1.0.0
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: PGHOST
+              value: netdisk-postgresql
+            - name: PGPORT
+              value: "5432"
+            - name: PGUSER
+              valueFrom:
+                secretKeyRef:
+                  name: netdisk-db-credentials
+                  key: username
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: netdisk-db-credentials
+                  key: password
+            - name: PGDATABASE
+              value: netdisk
+            - name: PGSSLMODE
+              value: disable
+            # - name: SCHEMA_PATH
+            #   value: /app/db/custom/schema.sql
+

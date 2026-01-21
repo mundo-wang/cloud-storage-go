@@ -1,0 +1,37 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: netdisk-ingress
+#  namespace: go-pan
+  labels:
+    app: netdisk-svc
+  annotations:
+    # 视情况添加 NGINX Ingress Controller 注解，例如开启 gzip、设置超时等
+    # nginx.ingress.kubernetes.io/proxy-body-size: "100m"
+    # nginx.ingress.kubernetes.io/proxy-read-timeout: "1800"
+spec:
+  ingressClassName: traefik # 使用 Traefik Ingress Controller
+  rules:
+    - host: # 根据实际域名调整；留空则匹配所有域名
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: netdisk-svc
+                port:
+                  number: 80
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: netdisk-front
+                port:
+                  number: 80
+  # Traefik HTTPS 配置，与 NGINX 类似，需先准备好证书 Secret
+  # tls:
+  #   - hosts:
+  #       - netdisk.example.com
+  #     secretName: netdisk-tls
+
